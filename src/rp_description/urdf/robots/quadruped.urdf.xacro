@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rp_quadruped">
+  <!--
+    RobotPlayground: Quadruped robot configuration
+    Composes: quadruped_base + lidar_2d sensor
+  -->
+
+  <!-- Modules -->
+  <xacro:include filename="$(find rp_description)/urdf/modules/bases/quadruped_base.urdf.xacro"/>
+  <xacro:include filename="$(find rp_description)/urdf/modules/sensors/lidar_2d.urdf.xacro"/>
+
+  <!-- Attach LiDAR on top-centre of body -->
+  <xacro:lidar_2d
+    parent="base_link"
+    xyz="0.0 0.0 0.06"
+    rpy="0 0 0"
+    topic="/scan"/>
+
+  <!-- Load gazebo_ros2_control plugin (points to rp_sim controllers config) -->
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>$(find rp_sim)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- Differential-drive odometry plugin for initial motion testing -->
+  <!-- Remove this once CHAMP locomotion is integrated -->
+  <!-- <gazebo>
+    <plugin name="gazebo_ros_diff_drive" filename="libgazebo_ros_diff_drive.so">
+      ...
+    </plugin>
+  </gazebo> -->
+
+</robot>

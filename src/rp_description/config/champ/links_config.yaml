@@ -1,0 +1,30 @@
+# CHAMP link name configuration for rp_quadruped
+# Maps CHAMP's expected leg structure to our URDF link names.
+# Reference: https://github.com/chvmp/champ
+
+links:
+  base: base_link
+
+  left_front:
+    hip:       LF_hip
+    upper_leg: LF_upper_leg
+    lower_leg: LF_lower_leg
+    foot:      LF_foot
+
+  right_front:
+    hip:       RF_hip
+    upper_leg: RF_upper_leg
+    lower_leg: RF_lower_leg
+    foot:      RF_foot
+
+  left_hind:
+    hip:       LH_hip
+    upper_leg: LH_upper_leg
+    lower_leg: LH_lower_leg
+    foot:      LH_foot
+
+  right_hind:
+    hip:       RH_hip
+    upper_leg: RH_upper_leg
+    lower_leg: RH_lower_leg
+    foot:      RH_foot

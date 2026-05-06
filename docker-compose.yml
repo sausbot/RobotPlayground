@@ -1,0 +1,55 @@
+services:
+
+  # ── Main playground service ────────────────────────────────────────────────
+  robotplayground:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: robotplayground:latest
+    container_name: robotplayground
+
+    # GUI forwarding (X11)
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      # Uncomment for NVIDIA GPU rendering:
+      # - NVIDIA_VISIBLE_DEVICES=all
+      # - NVIDIA_DRIVER_CAPABILITIES=all,display
+
+    volumes:
+      # X11 socket for GUI (Linux)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Mount source for live editing without rebuild
+      - ./src:/ws/src:rw
+
+    # Host networking gives Gazebo/RViz the broadcast access they expect
+    network_mode: host
+
+    # Allow Gazebo to use shared memory
+    ipc: host
+
+    # Default: open an interactive shell
+    # Override with `docker compose run robotplayground ros2 launch ...`
+    stdin_open: true
+    tty: true
+    command: bash
+
+    # ── NVIDIA GPU (uncomment if you have nvidia-container-toolkit) ──────────
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu, display]
+
+  # ── Convenience: launch full playground in one command ───────────────────
+  sim:
+    extends: robotplayground
+    command: >
+      ros2 launch rp_launch playground.launch.py
+
+  sim-slam:
+    extends: robotplayground
+    command: >
+      ros2 launch rp_launch playground.launch.py slam:=true

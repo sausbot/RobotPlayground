@@ -1,0 +1,33 @@
+# ros2_control controller configuration for rp_quadruped
+# Loaded by gazebo_ros2_control plugin at simulation startup.
+
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_group_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+joint_group_position_controller:
+  ros__parameters:
+    joints:
+      - LF_hip_joint
+      - LF_upper_leg_joint
+      - LF_lower_leg_joint
+      - RF_hip_joint
+      - RF_upper_leg_joint
+      - RF_lower_leg_joint
+      - LH_hip_joint
+      - LH_upper_leg_joint
+      - LH_lower_leg_joint
+      - RH_hip_joint
+      - RH_upper_leg_joint
+      - RH_lower_leg_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity

@@ -1,0 +1,6 @@
+# ros2_control parameter overrides (loaded by controller_manager)
+# Primary controller config lives in rp_sim/config/controllers.yaml
+
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz

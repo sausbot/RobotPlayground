@@ -1,0 +1,24 @@
+# CHAMP gait parameters for rp_quadruped
+# Tune these values to match physical capabilities of the robot.
+
+gait:
+  # Nominal standing height from foot to hip (metres)
+  # hip_to_foot = upper_leg_length * cos(hip_pitch) + lower_leg_length * cos(knee_abs)
+  # At initial angles (hip_pitch=0.6, knee=-1.2): approx 0.248 m
+  stance_depth: 0.248
+  stance_duration: 0.25     # seconds per stance phase
+  swing_height: 0.040       # foot lift height (metres)
+
+  # Body velocity limits
+  max_linear_velocity_x:  0.5   # m/s forward
+  max_linear_velocity_y:  0.3   # m/s lateral
+  max_angular_velocity_z: 1.0   # rad/s yaw
+
+  # CoM offset (tune if robot pitches forward/back at rest)
+  com_x_translation: 0.0
+
+  # Pantograph leg: false for standard 3-DOF per leg
+  pantograph_leg: false
+
+  # Knee direction: 1 = knee points forward, -1 = backward
+  knee_direction: -1
