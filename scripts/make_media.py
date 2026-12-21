@@ -1,8 +1,8 @@
-"""Render README media: a grid of robot portraits and a GIF of each robot scoring.
+"""Render README media: a GIF of each robot scoring its first goal.
 
     MUJOCO_GL=egl .venv/bin/python scripts/make_media.py [robot ...]
 
-Writes docs/media/robots.png and docs/media/<robot>.gif.
+Writes docs/media/<robot>.gif.
 """
 import os
 import pathlib
@@ -22,14 +22,8 @@ from playground.sim import Session  # noqa: E402
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "docs" / "media"
 GIF_W, GIF_H, FPS = 480, 270, 12
-TILE_W, TILE_H = 480, 360
 MAX_S = 30.0
 SEEDS = range(8)
-
-# close-up framing per robot: (distance, azimuth, elevation, lookat z)
-PORTRAIT = {"g1": (3.0, 135, -10, 0.7), "go1": (1.3, 135, -18, 0.2),
-            "ur5e": (2.0, 120, -20, 0.35), "x2": (1.3, 135, -20, 0.2)}
-
 
 def font(size):
     try:
@@ -47,12 +41,9 @@ def label(img, text, sub=None):
     return img
 
 
-def session(key, seed, shadows=False):
+def session(key, seed):
     s = Session(seed)
     s.switch(key)
-    if shadows:                          # portraits only; shadows speckle at GIF resolution
-        s.m.light_castshadow[:] = 1
-        s.m.vis.quality.shadowsize = 2048
     return s
 
 
@@ -94,23 +85,6 @@ def record(key, seed):
     return frames, goal_t
 
 
-def portrait(key):
-    s = session(key, 0, shadows=True)
-    m, d = s.m, s.d
-    for _ in range(int(0.5 / m.opt.timestep)):    # settle into a natural stance
-        s.robot.control(m, d)
-        mujoco.mj_step(m, d)
-    r = mujoco.Renderer(m, TILE_H, TILE_W)
-    cam = mujoco.MjvCamera()
-    dist, az, el, z = PORTRAIT[key]
-    cam.distance, cam.azimuth, cam.elevation = dist, az, el
-    cam.lookat[:] = [*d.xpos[s.robot.follow_body(m)][:2], z]
-    r.update_scene(d, cam)
-    img = Image.fromarray(r.render())
-    r.close()
-    return label(img, s.robot.label, s.robot.description)
-
-
 def save_gif(frames, path):
     pal = [f.convert("RGB").quantize(colors=192, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
            for f in frames]
@@ -120,9 +94,7 @@ def save_gif(frames, path):
 
 def main(keys):
     OUT.mkdir(parents=True, exist_ok=True)
-    tiles = []
     for key in keys:
-        tiles.append(portrait(key))
         times = {seed: first_goal_time(key, seed) for seed in SEEDS}
         best = min((t, seed) for seed, t in times.items() if t is not None)
         frames, goal_t = record(key, best[1])
@@ -130,12 +102,6 @@ def main(keys):
         size = (OUT / f"{key}.gif").stat().st_size / 1e6
         print(f"{key:5s} seed {best[1]} goal at {goal_t:.1f}s -> {len(frames)} frames, {size:.1f} MB")
 
-    if len(tiles) == len(ROBOTS):
-        grid = Image.new("RGB", (TILE_W * 2, TILE_H * 2))
-        for i, t in enumerate(tiles):
-            grid.paste(t, ((i % 2) * TILE_W, (i // 2) * TILE_H))
-        grid.save(OUT / "robots.png", optimize=True)
-        print("robots.png written")
 
 
 if __name__ == "__main__":

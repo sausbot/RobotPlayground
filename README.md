@@ -4,8 +4,6 @@ A MuJoCo arena where different robots take on the same challenge: push the ball 
 goal line into the endzone. Robots aren't allowed in the endzone (an invisible barrier on the
 line stops them, while the ball passes through). Switch robots live from the browser.
 
-![The four robots](docs/media/robots.png)
-
 | | |
 |---|---|
 | ![G1 humanoid scoring](docs/media/g1.gif) | ![Go1 quadruped scoring](docs/media/go1.gif) |
