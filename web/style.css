@@ -1,0 +1,58 @@
+:root {
+  --bg: #0f141b;
+  --panel: rgba(18, 24, 33, 0.88);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e6ebf2;
+  --muted: #8b97a8;
+  --accent: #ff7a1a;
+  --good: #2ecc71;
+  --btn: #1e2735;
+  --btn-hover: #283346;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+#view { position: fixed; inset: 0; }
+#view canvas { display: block; }
+
+#panel { position: fixed; top: 16px; left: 16px; width: 300px; max-height: calc(100% - 32px);
+  overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  backdrop-filter: blur(8px); padding: 14px 16px; }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+h1 { font-size: 17px; margin: 0; letter-spacing: 0.2px; }
+h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+  margin: 14px 0 8px; font-weight: 600; }
+section { border-top: 1px solid var(--border); }
+header + section { border-top: none; }
+.muted { color: var(--muted); font-size: 12.5px; margin: 6px 0; }
+.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; }
+
+button { background: var(--btn); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 10px; font: inherit; cursor: pointer; }
+button:hover { background: var(--btn-hover); }
+button.active { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 600; }
+
+.robots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.robots button { text-align: left; padding: 9px 10px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 12px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.stats div { background: var(--btn); border-radius: 8px; padding: 6px 4px; }
+.label { display: block; font-size: 11px; color: var(--muted); }
+.big { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.message { min-height: 20px; margin: 8px 0 2px; font-weight: 600; color: var(--accent); }
+.message.goal { color: var(--good); }
+
+.pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--btn); color: var(--muted); }
+.pill.on { background: rgba(46, 204, 113, 0.15); color: var(--good); }
+.pill.off { background: rgba(255, 122, 26, 0.15); color: var(--accent); }
+.check { display: flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer; }
+
+#loading { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: var(--panel); border: 1px solid var(--border); padding: 12px 18px; border-radius: 10px; }
+#loading.hidden { display: none; }
+
+@media (max-width: 640px) {
+  #panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 45%; border-radius: 12px 12px 0 0; }
+}

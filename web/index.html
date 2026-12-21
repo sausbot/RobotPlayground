@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RobotPlayground</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="view"></div>
+
+<aside id="panel">
+  <header>
+    <h1>RobotPlayground</h1>
+    <span id="conn" class="pill off">connecting…</span>
+  </header>
+
+  <section>
+    <h2>Robot</h2>
+    <div id="robots" class="robots"></div>
+    <p id="robot-desc" class="muted"></p>
+  </section>
+
+  <section>
+    <h2>Control</h2>
+    <div class="seg" id="mode">
+      <button data-auto="true">Autopilot</button>
+      <button data-auto="false">Manual</button>
+    </div>
+    <p class="muted" id="keys-help"></p>
+    <p class="mono" id="cmd"></p>
+  </section>
+
+  <section>
+    <h2>Challenge: ball → goal</h2>
+    <div class="stats">
+      <div><span class="label">Goals</span><span id="score" class="big">0</span></div>
+      <div><span class="label">Time</span><span id="elapsed" class="big">0.0s</span></div>
+      <div><span class="label">Best</span><span id="best" class="big">–</span></div>
+    </div>
+    <p id="message" class="message"></p>
+    <p class="muted mono" id="phase"></p>
+  </section>
+
+  <section class="buttons">
+    <button data-reset="ball">Reset ball</button>
+    <button data-reset="robot">Reset robot</button>
+    <button data-reset="all">Reset all</button>
+    <button id="pause">Pause</button>
+  </section>
+
+  <section>
+    <label class="check"><input type="checkbox" id="follow"> Camera follows robot</label>
+    <p class="muted mono" id="perf"></p>
+  </section>
+</aside>
+
+<div id="loading">Loading robot…</div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
