@@ -1,0 +1,8 @@
+# Install CPU-only torch first to avoid the multi-GB CUDA build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+mujoco==3.17.0
+onnxruntime==1.23.2
+aiohttp==3.14.5
+numpy
+pyyaml
